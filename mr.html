@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas 🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: #fff;
+      text-shadow: 0 0 10px #ff2a5f, 0 0 20px #ff2a5f, 0 0 40px #ff2a5f;
+      z-index: 2;
+      margin-bottom: 10px;
+      animation: pulseGlow 2.5s infinite alternate;
+      text-align: center;
+    }
+
+    @keyframes pulseGlow {
+      from { text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d; }
+      to   { text-shadow: 0 0 20px #ffd166, 0 0 35px #ff4d6d, 0 0 50px #ff4d6d; }
+    }
+
+    .tree-container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 15px 0;
+    }
+
+    .star {
+      font-size: 3rem;
+      color: #ffd166;
+      text-shadow: 0 0 20px #ffd166, 0 0 40px #ff9f1c;
+      animation: spinStar 4s ease-in-out infinite alternate;
+      margin-bottom: -12px;
+      z-index: 3;
+    }
+
+    @keyframes spinStar {
+      0% { transform: scale(1) rotate(-8deg); }
+      100% { transform: scale(1.2) rotate(8deg); }
+    }
+
+    .tree-layer {
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #1b7a43;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+      position: relative;
+    }
+
+    .layer-1 { border-left-width: 55px;  border-right-width: 55px;  border-bottom-width: 75px;  z-index: 4; }
+    .layer-2 { border-left-width: 85px;  border-right-width: 85px;  border-bottom-width: 100px; margin-top: -30px; border-bottom-color: #156637; z-index: 3; }
+    .layer-3 { border-left-width: 115px; border-right-width: 115px; border-bottom-width: 125px; margin-top: -35px; border-bottom-color: #0f522b; z-index: 2; }
+
+    .trunk {
+      width: 34px;
+      height: 45px;
+      background: #5c3a21;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .ornament {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: blink 1.2s infinite alternate;
+      z-index: 5;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 12px currentColor; }
+    }
+
+    .gift-box {
+      z-index: 2;
+      margin-top: 15px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.3s ease;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      padding: 4px 12px;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.1);
+    }
+
+    .gift-icon {
+      font-size: 3.5rem;
+      display: inline-block;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hint {
+      font-size: 0.95rem;
+      color: #ffd166;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 20px;
+    }
+
+    .card-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+      color: #2b2d42;
+      max-width: 420px;
+      width: 100%;
+      padding: 30px 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(255, 77, 109, 0.4);
+      border: 3px solid #ff4d6d;
+      transform: scale(0.8);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      z-index: 12;
+    }
+
+    .card-overlay.active .card {
+      transform: scale(1);
+    }
+
+    .card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      color: #d90429;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      min-height: 80px;
+    }
+
+    .close-btn {
+      background: #d90429;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: #ef233c;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+    }
+
+    @media (max-height: 700px) {
+      .title {
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        margin-bottom: 4px;
+      }
+
+      .tree-container {
+        transform: scale(0.78);
+        margin: -35px 0;
+      }
+
+      .gift-box {
+        margin-top: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title {
+        max-width: 92vw;
+        font-size: clamp(2.25rem, 11vw, 3.2rem);
+      }
+
+      .tree-container {
+        transform: scale(0.86);
+        margin: 0 0 -5px;
+      }
+
+      .card {
+        padding: 24px 18px;
+      }
+
+      .card h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title,
+      .star,
+      .gift-icon,
+      .ornament {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow"></canvas>
+  <canvas id="fireworks"></canvas>
+
+  <button class="music-btn" id="musicToggle" type="button" aria-label="Bật nhạc">🔇 Bật nhạc</button>
+
+  <h1 class="title">Merry Christmas</h1>
+
+  <div class="tree-container" id="tree">
+    <div class="star">★</div>
+    <div class="tree-layer layer-1"></div>
+    <div class="tree-layer layer-2"></div>
+    <div class="tree-layer layer-3"></div>
+    <div class="trunk"></div>
+  </div>
+
+  <button class="gift-box" id="openGift" type="button" aria-haspopup="dialog" aria-controls="cardOverlay">
+    <div class="gift-icon">🎁</div>
+    <div class="hint">Chạm vào hộp quà để mở lời chúc</div>
+  </button>
+
+  <div class="card-overlay" id="cardOverlay" role="dialog" aria-modal="true" aria-labelledby="cardTitle" aria-hidden="true">
+    <div class="card">
+      <h2 id="cardTitle">Giáng Sinh An Lành! 🎄</h2>
+      <p id="wishText"></p>
+      <button class="close-btn" id="closeCard">Đóng thiệp</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Hiệu ứng tuyết rơi
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const fwCanvas = document.getElementById('fireworks');
+    const fwCtx = fwCanvas.getContext('2d');
+    fwCanvas.width = width;
+    fwCanvas.height = height;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = fwCanvas.width = window.innerWidth;
+      height = canvas.height = fwCanvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 120 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3.5 + 1,
+      d: Math.random() * 1 + 0.5
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      updateSnow();
+      requestAnimationFrame(drawSnow);
+    }
+
+    let angle = 0;
+    function updateSnow() {
+      angle += 0.01;
+      for (const f of flakes) {
+        f.y += Math.pow(f.d, 2) + 0.8;
+        f.x += Math.sin(angle) * 0.6;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+    }
+    drawSnow();
+
+    // 2. Hiệu ứng pháo hoa
+    let particles = [];
+    let fireworkInterval = null;
+    const fwColors = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585', '#ff9f1c', '#ffffff'];
+
+    function createFirework(x, y) {
+      const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+      const count = 55;
+      for (let i = 0; i < count; i++) {
+        const rad = (Math.PI * 2 * i) / count;
+        const speed = Math.random() * 4.5 + 1.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(rad) * speed,
+          vy: Math.sin(rad) * speed,
+          alpha: 1,
+          color,
+          size: Math.random() * 2.5 + 1.5
+        });
+      }
+    }
+
+    function animateFireworks() {
+      fwCtx.clearRect(0, 0, width, height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.vx *= 0.98;
+        p.alpha -= 0.016;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        fwCtx.save();
+        fwCtx.globalAlpha = p.alpha;
+        fwCtx.fillStyle = p.color;
+        fwCtx.shadowBlur = 8;
+        fwCtx.shadowColor = p.color;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fwCtx.fill();
+        fwCtx.restore();
+      }
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+
+    function startFireworksShow() {
+      createFirework(width * 0.25, height * 0.35);
+      setTimeout(() => createFirework(width * 0.75, height * 0.3), 250);
+      setTimeout(() => createFirework(width * 0.5, height * 0.22), 500);
+
+      clearInterval(fireworkInterval);
+      fireworkInterval = setInterval(() => {
+        const rx = width * (0.15 + Math.random() * 0.7);
+        const ry = height * (0.15 + Math.random() * 0.45);
+        createFirework(rx, ry);
+      }, 900);
+    }
+
+    function stopFireworksShow() {
+      clearInterval(fireworkInterval);
+    }
+
+    // Bắn pháo hoa ngay tại vị trí chạm hoặc click trên màn hình
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      createFirework(e.clientX, e.clientY);
+    });
+
+    // 3. Tạo đèn nhấp nháy trên cây thông
+    const tree = document.getElementById('tree');
+    const colors = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#ffffff'];
+    const positions = [
+      { top: '65px', left: '48%' },
+      { top: '95px', left: '40%' },
+      { top: '100px', left: '57%' },
+      { top: '135px', left: '33%' },
+      { top: '145px', left: '50%' },
+      { top: '138px', left: '64%' },
+      { top: '185px', left: '26%' },
+      { top: '195px', left: '43%' },
+      { top: '190px', left: '58%' },
+      { top: '200px', left: '72%' }
+    ];
+
+    positions.forEach((pos, idx) => {
+      const dot = document.createElement('div');
+      dot.className = 'ornament';
+      dot.style.top = pos.top;
+      dot.style.left = pos.left;
+      const color = colors[idx % colors.length];
+      dot.style.backgroundColor = color;
+      dot.style.color = color;
+      dot.style.animationDelay = `${idx * 0.2}s`;
+      tree.appendChild(dot);
+    });
+
+    // 4. Bộ phát nhạc Jingle Bells tích hợp
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    const notes = [
+      [329.63, 250], [329.63, 250], [329.63, 500],
+      [329.63, 250], [329.63, 250], [329.63, 500],
+      [329.63, 250], [392.00, 250], [261.63, 350], [293.66, 150], [329.63, 800],
+      [349.23, 250], [349.23, 250], [349.23, 350], [349.23, 150],
+      [349.23, 250], [329.63, 250], [329.63, 250], [329.63, 125], [329.63, 125],
+      [329.63, 250], [293.66, 250], [293.66, 250], [329.63, 250], [293.66, 500], [392.00, 500]
+    ];
+
+    function playNextNote() {
+      if (!isPlaying) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const [freq, duration] = notes[noteIndex];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration / 1000);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration / 1000);
+
+      noteIndex = (noteIndex + 1) % notes.length;
+      melodyTimer = setTimeout(playNextNote, duration + 60);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      musicToggle.textContent = '🔊 Tắt nhạc';
+      musicToggle.setAttribute('aria-label', 'Tắt nhạc');
+      playNextNote();
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      musicToggle.textContent = '🔇 Bật nhạc';
+      musicToggle.setAttribute('aria-label', 'Bật nhạc');
+    }
+
+    // 5. Mở thiệp + hiệu ứng gõ chữ + kích hoạt pháo hoa & nhạc
+    const openGift = document.getElementById('openGift');
+    const cardOverlay = document.getElementById('cardOverlay');
+    const closeCard = document.getElementById('closeCard');
+    const wishText = document.getElementById('wishText');
+    const musicToggle = document.getElementById('musicToggle');
+
+    const message = "Chúc bạn một mùa Giáng Sinh ấm áp, tràn ngập niềm vui, tiếng cười và thật nhiều hạnh phúc bên những người thân yêu! ❤️❄️";
+    let typingTimer;
+
+    function typeWriter(text, i = 0) {
+      if (i === 0) wishText.textContent = '';
+      if (i < text.length) {
+        wishText.textContent += text.charAt(i);
+        typingTimer = setTimeout(() => typeWriter(text, i + 1), 35);
+      }
+    }
+
+    openGift.addEventListener('click', () => {
+      cardOverlay.classList.add('active');
+      cardOverlay.setAttribute('aria-hidden', 'false');
+      closeCard.focus();
+      clearTimeout(typingTimer);
+      typeWriter(message);
+      startMusic();
+      startFireworksShow();
+    });
+
+    function closeCardOverlay() {
+      cardOverlay.classList.remove('active');
+      cardOverlay.setAttribute('aria-hidden', 'true');
+      clearTimeout(typingTimer);
+      stopFireworksShow();
+      openGift.focus();
+    }
+
+    closeCard.addEventListener('click', closeCardOverlay);
+
+    cardOverlay.addEventListener('click', (e) => {
+      if (e.target === cardOverlay) {
+        closeCardOverlay();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cardOverlay.classList.contains('active')) {
+        closeCardOverlay();
+      }
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+  </script>
+</body>
+</html>
